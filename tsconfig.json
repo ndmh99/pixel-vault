@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "incremental": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@pixel-vault/core": ["packages/core/src"],
+      "@pixel-vault/core/*": ["packages/core/src/*"],
+      "@pixel-vault/db": ["packages/db/src"],
+      "@pixel-vault/db/*": ["packages/db/src/*"],
+      "@pixel-vault/queue": ["packages/queue/src"],
+      "@pixel-vault/queue/*": ["packages/queue/src/*"]
+    }
+  },
+  "include": [],
+  "exclude": ["node_modules", "dist"]
+}

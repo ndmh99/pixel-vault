@@ -1,0 +1,33 @@
+{
+  "name": "pixel-vault",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "workers/*"
+  ],
+  "prisma": {
+    "schema": "packages/db/prisma/schema.prisma"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "start": "npm run start --workspace=apps/web",
+    "test": "npm run test --workspace=packages/core",
+    "test:unit": "npm run test:unit --workspace=packages/core",
+    "test:integration": "echo 'See packages/core for integration tests'",
+    "format": "prettier --write \"**/*.{ts,tsx,json,css,md}\"",
+    "lint": "npm run lint --workspace=apps/web",
+    "dev:lite": "npm run db:use-sqlite && npm run dev -w apps/web",
+    "db:use-sqlite": "npm run db:use-sqlite -w packages/db",
+    "db:use-postgres": "npm run db:use-postgres -w packages/db",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "db:validate": "prisma validate"
+  },
+  "devDependencies": {
+    "prettier": "^3.2.0",
+    "typescript": "^5.4.0"
+  }
+}

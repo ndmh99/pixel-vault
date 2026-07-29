@@ -1,0 +1,22 @@
+{
+  "name": "@pixel-vault/db",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "db:use-sqlite": "node scripts/use-sqlite.mjs",
+    "db:use-postgres": "node scripts/use-postgres.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.12.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.12.0",
+    "typescript": "^5.4.0"
+  }
+}

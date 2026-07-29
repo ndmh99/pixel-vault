@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UploadStatus {
+  PENDING
+  STORED
+  FAILED
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum JobMode {
+  MANIFEST_ONLY
+  CANONICAL_RASTER
+  FULL_EXPORT
+}
+
+enum ArtifactType {
+  MANIFEST_JSON
+  ORIGINAL_FILE_REF
+  DECODED_RASTER_JSON
+  CHUNKED_PAYLOAD
+  PREVIEW_SAMPLE
+  THUMBNAIL
+}
+
+model Asset {
+  id               String        @id @default(cuid())
+  userId           String?
+  originalFileName String
+  mimeType         String
+  fileSizeBytes    BigInt
+  sha256           String?
+  objectKey        String
+  uploadStatus     UploadStatus  @default(PENDING)
+  pinned           Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  processingJobs  ProcessingJob[]
+  artifacts       Artifact[]
+
+  @@index([sha256])
+  @@index([createdAt])
+  @@index([userId])
+}
+
+model ProcessingJob {
+  id           String        @id @default(cuid())
+  assetId      String
+  status       JobStatus     @default(QUEUED)
+  mode         JobMode       @default(FULL_EXPORT)
+  settings     Json          @default("{}")
+  progress     Int           @default(0)
+  errorCode    String?
+  errorMessage String?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime      @default(now())
+
+  asset     Asset       @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  artifacts Artifact[]
+
+  @@index([assetId])
+  @@index([status])
+}
+
+model Artifact {
+  id          String       @id @default(cuid())
+  jobId       String
+  assetId     String
+  type        ArtifactType
+  objectKey   String
+  contentType String
+  byteSize    BigInt
+  sha256      String?
+  createdAt   DateTime     @default(now())
+
+  job   ProcessingJob  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  asset Asset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@index([assetId])
+  @@index([type])
+}
+
+model Settings {
+  id                    String @id @default(cuid())
+  defaultEncoding       String @default("base64")
+  defaultDecodeSettings Json   @default("{}")
+  retentionDays         Int    @default(30)
+  updatedAt             DateTime @updatedAt
+}

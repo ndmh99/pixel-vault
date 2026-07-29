@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#42a5f5"/>
+      <stop offset="100%" stop-color="#1565c0"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#g)"/>
+  <!-- Vault door -->
+  <rect x="80" y="96" width="352" height="320" rx="64" fill="#0d47a1"/>
+  <!-- Pixel grid: 5x5 pattern representing stored pixels -->
+  <g fill="#1976d2">
+    <rect x="112" y="128" width="48" height="48" rx="8"/>
+    <rect x="176" y="128" width="48" height="48" rx="8"/>
+    <rect x="240" y="128" width="48" height="48" rx="8"/>
+    <rect x="304" y="128" width="48" height="48" rx="8"/>
+    <rect x="352" y="128" width="48" height="48" rx="8"/>
+
+    <rect x="112" y="192" width="48" height="48" rx="8"/>
+    <rect x="352" y="192" width="48" height="48" rx="8"/>
+
+    <rect x="112" y="256" width="48" height="48" rx="8"/>
+    <rect x="176" y="256" width="48" height="48" rx="8"/>
+    <rect x="304" y="256" width="48" height="48" rx="8"/>
+    <rect x="352" y="256" width="48" height="48" rx="8"/>
+
+    <rect x="112" y="320" width="48" height="48" rx="8"/>
+    <rect x="352" y="320" width="48" height="48" rx="8"/>
+
+    <rect x="112" y="384" width="48" height="48" rx="8"/>
+    <rect x="176" y="384" width="48" height="48" rx="8"/>
+    <rect x="240" y="384" width="48" height="48" rx="8"/>
+    <rect x="304" y="384" width="48" height="48" rx="8"/>
+    <rect x="352" y="384" width="48" height="48" rx="8"/>
+  </g>
+  <!-- Keyhole over the center (position 240, 256 is the missing pixel) -->
+  <circle cx="264" cy="272" r="32" fill="#fff"/>
+  <path d="M240 310 L288 310 L264 380 Z" fill="#fff"/>
+</svg>
