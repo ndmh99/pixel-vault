@@ -1,4 +1,4 @@
-FROM node:20-alpine AS builder
+FROM node:25-alpine AS builder
 
 RUN apk add --no-cache python3 make g++
 
@@ -13,7 +13,7 @@ RUN npx prisma generate --schema=packages/db/prisma/schema.prisma
 # Build the worker TypeScript
 RUN npm run build --workspace=workers/image-processor
 
-FROM node:20-alpine
+FROM node:25-alpine
 
 WORKDIR /app
 COPY --from=builder /app/workers/image-processor/dist ./dist
